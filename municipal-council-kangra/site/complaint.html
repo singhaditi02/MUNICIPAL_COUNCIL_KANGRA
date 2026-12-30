@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register a Complaint | Municipal Council Kangra</title>
+<meta name="description" content="Register a sanitation, water, street light or road complaint with Municipal Council Kangra and receive a complaint number to follow up.">
+<meta name="theme-color" content="#0f3d34">
+<link rel="icon" href="images/411302a76a757de7.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&amp;family=Rozha+One&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <p data-hi="नगर परिषद कांगड़ा · जिला कांगड़ा, हिमाचल प्रदेश">Municipal Council Kangra · District Kangra, Himachal Pradesh</p>
+    <div class="topbar-links">
+      <a href="contact.html#helpline" data-hi="हेल्पलाइन">Helpline</a>
+      <button id="lang" class="lang-toggle" type="button">हिन्दी</button>
+    </div>
+  </div>
+</div>
+
+<header class="brand">
+  <div class="container brand-inner">
+    <img class="logo" src="images/411302a76a757de7.jpg" alt="Emblem of Municipal Council Kangra" width="66" height="66">
+    <div class="brand-text">
+      <p class="brand-eyebrow" data-hi="हिमाचल प्रदेश सरकार">Government of Himachal Pradesh</p>
+      <p class="brand-title" data-hi="नगर परिषद कांगड़ा">Municipal Council Kangra</p>
+    </div>
+    <a class="btn btn-marigold header-cta" href="complaint.html"><i class="bi bi-megaphone" aria-hidden="true"></i><span data-hi="शिकायत दर्ज करें">Register a complaint</span></a>
+  </div>
+</header>
+
+<nav class="menu" aria-label="Primary">
+  <div class="container menu-inner">
+    <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="menuList">
+      <i class="bi bi-list" aria-hidden="true"></i><span data-hi="मेन्यू">Menu</span>
+    </button>
+    <div class="menu-list" id="menuList">
+      <a href="index.html" data-hi="मुख्य पृष्ठ">Home</a>
+      <a href="about.html" data-hi="परिचय">About</a>
+      <a href="services.html" data-hi="सेवाएँ">Services</a>
+      <a href="leaders.html" data-hi="नेतृत्व">Leaders</a>
+      <a href="tourism.html" data-hi="पर्यटन">Tourism</a>
+      <a href="departments.html" data-hi="विभाग">Departments</a>
+      <a href="notices.html" data-hi="सूचनाएँ">Notices</a>
+      <a href="gallery.html" data-hi="गैलरी">Gallery</a>
+      <a href="contact.html" data-hi="संपर्क">Contact</a>
+      <a class="menu-cta" href="complaint.html" aria-current="page" data-hi="शिकायत दर्ज करें">Register a complaint</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+
+<section class="page-hero" style="--img:url(../images/48296fe3cf32ea27.jpg)">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html" data-hi="मुख्य पृष्ठ">Home</a><span aria-hidden="true">/</span><span aria-current="page" data-hi="शिकायत दर्ज करें">Register a complaint</span>
+    </nav>
+    <p class="eyebrow eyebrow-light" data-hi="नागरिक सहायता">Citizen help</p>
+    <h1 data-hi="शिकायत दर्ज करें">Register a complaint</h1>
+    <p class="page-lede" data-hi="अपने वार्ड की सफाई, पानी, स्ट्रीट लाइट या सड़क से जुड़ी समस्या बताएँ। शिकायत दर्ज होने पर आपको एक क्रमांक मिलेगा।">Tell us about a sanitation, water, street light or road problem in your ward. You will receive a complaint number once it is registered.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container form-layout">
+    <div>
+      <div class="form-card reveal">
+        <form id="complaint" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label class="field-label" for="name"><span data-hi="पूरा नाम">Full name</span> <em aria-hidden="true">*</em></label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label class="field-label" for="mobile"><span data-hi="मोबाइल नंबर">Mobile number</span> <em aria-hidden="true">*</em></label>
+              <input id="mobile" name="mobile" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10}" maxlength="10" required aria-describedby="mobileHint">
+              <span class="field-hint" id="mobileHint" data-hi="10 अंकों का मोबाइल नंबर, बिना +91">10-digit mobile number, without +91</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="ward"><span data-hi="वार्ड संख्या">Ward number</span> <em aria-hidden="true">*</em></label>
+              <input id="ward" name="ward" type="number" inputmode="numeric" min="1" max="999" required aria-describedby="wardHint">
+              <span class="field-hint" id="wardHint" data-hi="अपने मोहल्ले का वार्ड नंबर">Ward number of your locality</span>
+            </div>
+            <div class="field">
+              <label class="field-label" for="type"><span data-hi="शिकायत का प्रकार">Complaint type</span> <em aria-hidden="true">*</em></label>
+              <select id="type" name="type" required>
+                <option value="Sanitation" data-hi="सफाई">Sanitation</option>
+                <option value="Water" data-hi="पानी">Water</option>
+                <option value="Street light" data-hi="स्ट्रीट लाइट">Street light</option>
+                <option value="Road" data-hi="सड़क">Road</option>
+              </select>
+            </div>
+            <div class="field field-full">
+              <label class="field-label" for="details"><span data-hi="समस्या का विवरण">Describe the problem</span> <em aria-hidden="true">*</em></label>
+              <textarea id="details" name="details" rows="5" maxlength="2000" required aria-describedby="detailsHint"></textarea>
+              <span class="field-hint" id="detailsHint" data-hi="जैसे: वार्ड 3 में स्कूल के पास स्ट्रीट लाइट तीन दिनों से बंद है। (अधिकतम 2000 अक्षर)">For example: the street light near the school in ward 3 has been off for three days. (Up to 2000 characters)</span>
+            </div>
+          </div>
+          <p id="msg" class="status-msg" role="status" aria-live="polite"></p>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-marigold"><i class="bi bi-send" aria-hidden="true"></i><span data-hi="शिकायत जमा करें">Submit complaint</span></button>
+            <span class="form-note" style="margin:0" data-hi="तारांकित (*) फ़ील्ड आवश्यक हैं।">Fields marked * are required.</span>
+          </div>
+          <p class="form-note" data-hi="आपका नाम और मोबाइल नंबर केवल इस शिकायत से संपर्क करने के लिए उपयोग किए जाएँगे।">Your name and mobile number are used only to contact you about this complaint.</p>
+        </form>
+      </div>
+
+      <div class="form-success" id="complaintSuccess" hidden tabindex="-1">
+        <span class="success-icon" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
+        <h2 data-hi="शिकायत दर्ज हो गई">Complaint registered</h2>
+        <p data-hi="नगर परिषद कार्यालय को आपकी शिकायत मिल गई है। आगे की जानकारी के लिए यह क्रमांक संभाल कर रखें।">Your complaint has reached the Municipal Council office. Keep this number for any follow-up.</p>
+        <div><span class="success-number" id="complaintNumber">#0</span></div>
+        <p data-hi="कार्यालय से संपर्क करते समय यह शिकायत क्रमांक बताएँ।">Quote this complaint number whenever you contact the office.</p>
+        <div class="form-actions">
+          <button type="button" class="btn btn-pine" id="complaintAgain"><i class="bi bi-plus-lg" aria-hidden="true"></i><span data-hi="एक और शिकायत दर्ज करें">Register another complaint</span></button>
+          <a class="btn btn-outline" href="index.html"><span data-hi="मुख्य पृष्ठ पर जाएँ">Back to home</span></a>
+        </div>
+      </div>
+    </div>
+
+    <aside class="form-aside">
+      <div class="aside-card reveal">
+        <p class="eyebrow" data-hi="आगे क्या होगा">What happens next</p>
+        <h2 data-hi="शिकायत का रास्ता">From complaint to fix</h2>
+        <ol class="steps">
+          <li data-hi="शिकायत दर्ज होकर उसे एक क्रमांक मिलता है।">Your complaint is recorded and given a number.</li>
+          <li data-hi="संबंधित विभाग समस्या की जाँच करता है।">The concerned department reviews the issue.</li>
+          <li data-hi="कार्यालय से संपर्क करते समय शिकायत क्रमांक बताएँ।">Quote your complaint number when you follow up at the office.</li>
+        </ol>
+      </div>
+      <div class="aside-card is-pine reveal">
+        <h2 data-hi="आपात स्थिति में?">In an emergency?</h2>
+        <p data-hi="जान या माल की सुरक्षा से जुड़ी आपात स्थिति में तुरंत 112 पर कॉल करें। अन्य हेल्पलाइन नंबर संपर्क पृष्ठ पर हैं।">For an emergency involving safety or property, call 112 right away. Other helpline numbers are on the contact page.</p>
+        <p style="margin-top:1rem"><a class="btn btn-marigold btn-sm" href="contact.html#helpline"><i class="bi bi-telephone" aria-hidden="true"></i><span data-hi="हेल्पलाइन नंबर">Helpline numbers</span></a></p>
+      </div>
+      <div class="aside-card reveal">
+        <h2 data-hi="प्रमाण पत्र या कर?">Certificates or tax?</h2>
+        <p data-hi="जन्म-मृत्यु प्रमाण पत्र, संपत्ति कर, व्यापार लाइसेंस और भवन नक्शे की जानकारी सेवाओं के पृष्ठ पर है।">Details for birth and death certificates, property tax, trade licences and building plans are on the services page.</p>
+        <p style="margin-top:0.85rem"><a class="link-more" href="services.html"><span data-hi="सेवाएँ देखें">View services</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+</main>
+
+<footer id="contact" class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img class="logo" src="images/411302a76a757de7.jpg" alt="Emblem of Municipal Council Kangra" width="54" height="54">
+        <h2 data-hi="नगर परिषद कांगड़ा">Municipal Council Kangra</h2>
+        <p data-hi="कार्यालय नगर परिषद, कांगड़ा, जिला कांगड़ा, हिमाचल प्रदेश 176001">Office of the Municipal Council, Kangra, District Kangra, Himachal Pradesh 176001</p>
+      </div>
+      <div>
+        <h3 data-hi="त्वरित लिंक">Quick links</h3>
+        <ul class="footer-links">
+          <li><a href="about.html" data-hi="परिचय">About the council</a></li>
+          <li><a href="services.html" data-hi="नगर सेवाएँ">Municipal services</a></li>
+          <li><a href="departments.html" data-hi="विभाग">Departments</a></li>
+          <li><a href="tourism.html" data-hi="दर्शनीय स्थल">Places to visit</a></li>
+          <li><a href="gallery.html" data-hi="गैलरी">Photo gallery</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-hi="नागरिक सहायता">Citizen help</h3>
+        <ul class="footer-links">
+          <li><a href="complaint.html" data-hi="शिकायत दर्ज करें">Register a complaint</a></li>
+          <li><a href="contact.html#helpline" data-hi="हेल्पलाइन नंबर">Helpline numbers</a></li>
+          <li><a href="services.html#civil-records" data-hi="जन्म व मृत्यु प्रमाण पत्र">Birth &amp; death certificates</a></li>
+          <li><a href="services.html#property-tax" data-hi="संपत्ति कर">Property tax</a></li>
+          <li><a href="contact.html" data-hi="संपर्क करें">Contact the office</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 data-hi="संपर्क">Contact</h3>
+        <ul class="footer-contact">
+          <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span data-hi="नगर परिषद कार्यालय, कांगड़ा, हिमाचल प्रदेश 176001">Municipal Council Office, Kangra, Himachal Pradesh 176001</span></li>
+          <li><i class="bi bi-telephone" aria-hidden="true"></i><a href="tel:9123456789">91234*****</a></li>
+          <li><i class="bi bi-envelope" aria-hidden="true"></i><a href="mailto:example@gmail.com">example@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© <span data-year>2026</span> <span data-hi="नगर परिषद कांगड़ा">Municipal Council Kangra</span></p>
+      <p class="credit">Designed &amp; developed by Aditi Singh · <a href="/panel/">Staff login</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

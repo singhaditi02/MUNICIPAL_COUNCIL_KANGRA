@@ -1,0 +1,36 @@
+{% if notices %}
+<section id="notices" class="section tint home-notices" aria-labelledby="home-notices-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <p class="eyebrow" data-hi="सूचना पटल">Notice board</p>
+        <h2 id="home-notices-title" data-hi="नवीनतम सूचनाएँ">Latest notices</h2>
+        <p class="lede" data-hi="नगर परिषद की ओर से जारी ताज़ा सूचनाएँ — पिन की गई सूचनाएँ पहले और उसके बाद नई सूचनाएँ।">Fresh announcements from the Municipal Council — pinned notices first, then the newest.</p>
+      </div>
+      <a class="link-more" href="notices.html"><span data-hi="सभी सूचनाएँ देखें">View all notices</span><i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="home-notice-grid reveal">
+      {% for n in notices %}
+      <article class="home-notice{% if n.pinned %} is-pinned{% endif %}">
+        <div class="home-notice-top">
+          <p class="notice-date">
+            <time datetime="{{ n.iso }}">
+              <span class="sr-only">{{ n.pretty }}</span>
+              <span class="notice-day" aria-hidden="true">{{ n.day }}</span>
+              <span class="notice-month" aria-hidden="true">{{ n.month }}</span>
+              <span class="notice-year" aria-hidden="true">{{ n.year }}</span>
+            </time>
+          </p>
+          {% if n.pinned %}
+          <p class="notice-tag"><i class="bi bi-pin-angle-fill" aria-hidden="true"></i><span data-hi="महत्वपूर्ण">Pinned</span></p>
+          {% endif %}
+        </div>
+        <h3 class="home-notice-title"><a href="notices.html#notice-{{ n.id }}" data-hi="{{ n.title_hi or n.title_en }}">{{ n.title_en }}</a></h3>
+        <p class="home-notice-text" data-hi="{{ n.excerpt_hi or n.excerpt_en }}">{{ n.excerpt_en }}</p>
+        <span class="home-notice-more" aria-hidden="true"><span data-hi="पूरा देखें">Read notice</span><i class="bi bi-arrow-right"></i></span>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}

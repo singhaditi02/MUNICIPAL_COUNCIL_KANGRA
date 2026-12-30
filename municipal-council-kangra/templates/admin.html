@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin panel - MC Kangra</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+  body{background:#f3f8f7}
+  .top{background:#10463c;color:#fff;border-bottom:4px solid #f5a81c}
+  .nav-pills .nav-link{color:#10463c;text-align:left}
+  .nav-pills .nav-link.active{background:#10463c}
+</style>
+</head>
+<body>
+<div class="top sticky-top d-flex flex-wrap gap-2 align-items-center p-3">
+  <h1 class="h4 m-0 flex-grow-1">Website admin panel</h1>
+  <span id="status" role="status"></span>
+  <a class="btn btn-outline-light" href="/" target="_blank">View site</a>
+  <a class="btn btn-outline-light" href="/admin/">Complaints</a>
+  <a class="btn btn-outline-light" href="/admin/notices/">Notices</a>
+  <form method="post" action="/logout" class="m-0"><input type="hidden" name="csrf" value="{{ csrf() }}"><button class="btn btn-outline-light">Log out</button></form>
+  <button id="save" class="btn btn-warning">Save changes</button>
+</div>
+<div class="container-fluid py-3"><div class="row g-3">
+  <div class="col-md-2"><div id="tabs" class="nav nav-pills flex-md-column gap-1"></div></div>
+  <div class="col-md-10" id="editor"></div>
+</div></div>
+<script>
+const SECTIONS = [
+  ['Header', 'header'], ['Menu', 'nav', 'a'], ['About slider', '#about', '.carousel-item'],
+  ['Leaders', '#leaders', '.person'], ['Services', '#services', '.tile'],
+  ['Tourism', '#tourism', '.tile'], ['Gallery', '#gallery', '.shot'],
+  ['Departments', '#departments', '.tile'], ['Helpline', '#helpline', '.call'], ['Footer', '#contact']
+];
+const $ = id => document.getElementById(id);
+let page, current = 0, dirty = false;
+
+const make = (tag, cls, text) => Object.assign(document.createElement(tag), { className: cls || '', textContent: text || '' });
+const changed = () => { dirty = true; $('status').textContent = 'Unsaved changes'; };
+const token = () => (document.cookie.match(/csrftoken=([^;]+)/) || [])[1] || '';
+
+async function post(url, body) {
+  const res = await fetch(url, { method: 'POST', headers: { 'X-CSRFToken': token() }, body });
+  if (!res.ok || res.redirected) throw new Error('Failed. Check the file, or log in again in a new tab.');
+  return res.json();
+}
+
+function button(text, cls, action) {
+  const b = make('button', 'btn btn-sm ' + cls, text);
+  b.onclick = action;
+  return b;
+}
+
+function input(box, label, value, onChange) {
+  const wrap = make('label', 'd-block mb-2 small fw-semibold', label);
+  const field = make('textarea', 'form-control');
+  field.rows = value.length > 70 ? 3 : 1;
+  field.value = value;
+  field.oninput = () => { onChange(field.value); changed(); };
+  wrap.append(field);
+  box.append(wrap);
+}
+
+function imageInput(box, current, apply) {
+  const wrap = make('label', 'd-block mb-2 small fw-semibold', 'Image (now: ' + current + ')');
+  const file = make('input', 'form-control');
+  file.type = 'file';
+  file.accept = '.jpg,.jpeg,.png,.webp';
+  file.onchange = async () => {
+    const data = new FormData();
+    data.append('image', file.files[0]);
+    try {
+      const { name } = await post('/panel/upload/', data);
+      apply(name); changed(); render();
+    } catch (e) { alert(e.message); }
+  };
+  wrap.append(file);
+  box.append(wrap);
+}
+
+// Builds the form fields for one element and everything inside it
+function fields(box, root) {
+  [root, ...root.querySelectorAll('*')].forEach(el => {
+    if (el.dataset.hi !== undefined) {
+      input(box, 'English', el.textContent, v => el.textContent = v);
+      input(box, 'Hindi', el.dataset.hi, v => el.dataset.hi = v);
+    }
+    if (el.matches('.photo')) {
+      const name = (el.getAttribute('style') || '').match(/images\/([^)'"]+)/)?.[1] || 'none';
+      imageInput(box, name, n => {
+        el.setAttribute('style', `--img:url(../images/${n})`);
+        if (el.dataset.img) el.dataset.img = 'images/' + n;
+      });
+    }
+    if (el.matches('img.logo')) imageInput(box, el.getAttribute('src'), n => el.setAttribute('src', 'images/' + n));
+    if (el.matches('.call b')) input(box, 'Phone number', el.textContent, v => {
+      el.textContent = v;
+      el.parentElement.setAttribute('href', 'tel:' + v);
+    });
+    if (el.matches('iframe')) input(box, 'Map embed link', el.getAttribute('src'), v => el.setAttribute('src', v));
+  });
+}
+
+// The element that must be removed or copied for one item
+const wrapper = el => el.matches('.person,.tile,.shot,.call') ? el.parentElement : el;
+
+function remove(el) {
+  const slide = el.closest('.carousel-item');
+  wrapper(el).remove();
+  if (slide && !slide.querySelector('.person')) slide.remove();
+  page.querySelectorAll('.carousel-inner').forEach(c => {
+    if (!c.querySelector('.active')) c.firstElementChild?.classList.add('active');
+  });
+}
+
+function card(title) {
+  const col = make('div', 'col-lg-6');
+  const box = make('div', 'card card-body h-100');
+  box.append(make('h2', 'h6', title));
+  col.append(box);
+  return [col, box];
+}
+
+function render() {
+  const [label, selector, itemSelector] = SECTIONS[current];
+  const root = page.querySelector(selector);
+  const editor = $('editor');
+  editor.replaceChildren();
+  [...$('tabs').children].forEach((t, i) => t.classList.toggle('active', i === current));
+  if (!root) return editor.append(make('p', 'alert alert-info', 'This section has been deleted.'));
+
+  const grid = make('div', 'row g-3');
+  const items = itemSelector ? [...root.querySelectorAll(itemSelector)] : [];
+  const heading = itemSelector ? root.querySelector('h2') : root;
+  if (heading) {
+    const [col, box] = card(itemSelector ? 'Section heading' : label);
+    fields(box, heading);
+    grid.append(col);
+  }
+  items.forEach((el, i) => {
+    const [col, box] = card('Item ' + (i + 1));
+    fields(box, el);
+    const row = make('div', 'd-flex gap-2');
+    if (selector !== 'nav') row.append(button('Add copy', 'btn-outline-success', () => {
+      const copy = wrapper(el).cloneNode(true);
+      copy.classList.remove('active');
+      wrapper(el).after(copy); changed(); render();
+    }));
+    row.append(button('Delete', 'btn-outline-danger', () => {
+      if (items.length === 1) return alert('Keep at least one item, or delete the whole section.');
+      if (confirm('Delete this item?')) { remove(el); changed(); render(); }
+    }));
+    box.append(row);
+    grid.append(col);
+  });
+  editor.append(grid);
+  if (!['header', 'nav'].includes(selector)) editor.append(button('Delete whole section', 'btn-danger mt-3', () => {
+    if (confirm('Delete the ' + label + ' section?')) { root.remove(); changed(); render(); }
+  }));
+}
+
+$('save').onclick = async () => {
+  try {
+    await post('/panel/save/', '<!DOCTYPE html>\n' + page.documentElement.outerHTML);
+    dirty = false;
+    $('status').textContent = 'Changes saved';
+  } catch (e) { alert(e.message); }
+};
+window.onbeforeunload = () => dirty || undefined;
+
+SECTIONS.forEach(([label], i) => $('tabs').append(button(label, 'nav-link', () => { current = i; render(); })));
+fetch('/panel/source/', { cache: 'no-store' }).then(r => r.text()).then(html => {
+  page = new DOMParser().parseFromString(html, 'text/html');
+  render();
+});
+</script>
+</body>
+</html>
